@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Phishing Detection System</title>
+
+<style>
+
+body{
+font-family: Arial;
+background: linear-gradient(120deg,#1f3c88,#39a2db);
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.container{
+
+background:white;
+padding:30px;
+border-radius:10px;
+width:350px;
+text-align:center;
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+
+}
+
+h1{
+margin-bottom:20px;
+}
+
+input{
+
+width:90%;
+padding:10px;
+margin:10px 0;
+border:1px solid #ccc;
+border-radius:5px;
+
+}
+
+button{
+
+background:#1f3c88;
+color:white;
+padding:10px 15px;
+border:none;
+border-radius:5px;
+cursor:pointer;
+}
+
+button:hover{
+background:#0f2c6d;
+}
+
+#result{
+margin-top:15px;
+font-weight:bold;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Phishing Detection</h1>
+
+<p>Enter website URL to check if it is safe</p>
+
+<input id="url" placeholder="Enter website URL">
+
+<br>
+
+<button onclick="checkURL()">Check Website</button>
+
+<p id="result"></p>
+
+</div>
+
+<script>
+
+function checkURL(){
+
+let url=document.getElementById("url").value;
+
+if(url.includes("http://") || url.includes(".xyz") || url.includes("login") || url.includes("verify")){
+
+document.getElementById("result").style.color="red";
+document.getElementById("result").innerHTML="⚠ Possible Phishing Website";
+
+}
+
+else{
+
+document.getElementById("result").style.color="green";
+document.getElementById("result").innerHTML="✅ Website Looks Safe";
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
